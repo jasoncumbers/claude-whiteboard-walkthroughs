@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- whiteboard-walkthroughs starter board. Copy this folder (index.html, engine.js, cast.js) to ./whiteboards/<slug>/
+     with scripts/new-board.sh, then edit only this file: the <title>, the look (the :root variables), and the storyboard
+     (frames + build). engine.js and cast.js are the engine and the drawing library; leave them as they are. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My whiteboard</title>
+<!-- Keep-clear box (optional): a part of the 1920x1080 frame the board leaves empty, e.g. where your webcam overlay
+     sits, as x0,y0,x1,y1. check.cjs flags anything drawn there. Empty = none. Example, a bottom-right webcam:
+     content="1640,660,1900,1060" -->
+<meta name="keep-clear" content="">
+<!-- Hand font (optional): any open-licensed web font. Delete this line to use system fonts only (works offline). -->
+<link rel="stylesheet" data-hand-font href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap">
+<style>
+/* The look. Change these and nothing else to restyle a board. Each palette color is a pair: the fill (behind words,
+   keep it dark enough for --ink to read on it) and its line (underlines, badges, checks, the marker). */
+:root {
+  --paper: #14161a;   /* the board */
+  --card: #1f2329;    /* "white" fills: cards, heads, screens */
+  --ink: #f4f4f0;     /* words and outlines */
+  --pen: #9cc4ff;     /* arrows and connecting lines */
+  --muted: #9aa1ab;   /* side notes, labels */
+  --alert: #ff6b6b;   /* crosses, scribble circles, "this is wrong" */
+  --yellow: #4a3f1a; --yellow-line: #f2c94c;
+  --green: #1d4433;  --green-line: #6fcf97;
+  --purple: #342b5a; --purple-line: #b39dff;
+  --orange: #4d2f1f; --orange-line: #f2994a;
+  --pink: #4d2232;   --pink-line: #f28aa0;
+  --blue: #1c3a4a;   --blue-line: #6ec1e4;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;   /* every word on the board */
+  --badge: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;           /* the numbers in title badges */
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;              /* the toolbar */
+  color-scheme: dark;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="cast.js"></script>
+<script src="engine.js"></script>
+</head>
+<body>
+<script>
+Whiteboard({
+  title: 'My whiteboard',
+  cols: 3, rows: 1,   // zones on the board: zone (c, r) sits at X(c), Y(r); add columns or rows as the video needs
+  frames: ({ Z }) => ({ intro: Z(0, 0), idea: Z(1, 0), close: Z(2, 0) }),
+
+  build({ step, zone, group, wait, T, Title, Rr, Ar, Ck, Doodle, Fig, Bot, P, C }) {
+    // ---- intro: one click ----
+    step('intro'); zone(0, 0);
+    T(140, 300, 'a short explainer', { size: 48, fill: C.muted, rot: -2 });
+    wait(.1); T(140, 480, 'The big idea', { size: 150, w: 700 });
+    wait(.3); Doodle('lightbulb', 1150, 300, 260);
+
+    // ---- the idea: three clicks ----
+    step('idea'); zone(1, 0);
+    group('A');
+    Title('1', 'Start with the problem', P.yellow);
+    wait(.4); Rr(120, 300, 640, 200, { fill: 'card' });
+    T(150, 380, 'Say it in one line\nthe viewer can read', { size: 48 });
+    wait(.3); Fig(440, 940, 360, { pose: 'think', face: 'neutral', hair: 'short', shirt: 'blue' });
+    step();
+    group('B');
+    Bot(1080, 430, 200);
+    wait(.3); T(1260, 420, 'then the fix', { size: 52, w: 700 });
+    step();
+    Rr(940, 640, 640, 130, { fill: 'green' });
+    T(975, 720, 'and why it works', { size: 48 });
+    wait(.4); Ck(1520, 700, 50);
+
+    // ---- close ----
+    step('close'); zone(2, 0);
+    T(820, 500, 'Thanks for watching', { size: 100, w: 700, anchor: 'middle' });
+  },
+});
+</script>
+</body>
+</html>
